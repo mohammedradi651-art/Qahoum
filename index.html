@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="القحوم للسداد الإلكتروني - خدمات السداد والرصيد والباقات">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="القحوم للسداد الإلكتروني">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>القحوم للسداد الإلكتروني</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F9F6FF;
+      font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    #star-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      background: #ffffff;
+      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+    }
+
+    #star-splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .star-splash-logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      object-fit: cover;
+      box-shadow: 0 10px 28px rgba(178, 4, 67, 0.16);
+      background: #ffffff;
+    }
+
+    .star-splash-bar {
+      width: 150px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(178, 4, 67, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .star-splash-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B20443, #D62868);
+      animation: star-bar-slide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes star-bar-slide {
+      0% { left: -45%; }
+      50% { left: 40%; }
+      100% { left: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="star-splash" aria-label="جاري التحميل">
+    <img class="star-splash-logo" src="icons/Icon-192.png" alt="القحوم للسداد الإلكتروني">
+    <div class="star-splash-bar"></div>
+  </div>
+  <script>
+    (function () {
+      function hideSplash() {
+        var el = document.getElementById('star-splash');
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 400);
+        }
+      }
+      window.addEventListener('flutter-first-frame', hideSplash);
+      setTimeout(hideSplash, 15000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
